@@ -129,6 +129,9 @@ Curry-Howard-Lambek対応は、「型」と「論理命題」、「プログラ�
 - King, A. (2019). *Parse, don't validate*. 「検証してbooleanを返す」のではなく「パースしてより狭い型へ昇華させる」という設計原則を提唱した論考。
 - Strom, R. E., & Yemini, S. (1986). *Typestate: A programming language mechanism for enhancing software reliability*. オブジェクトの状態に応じた操作可能性を型システムにエンコードするTypestate概念の原典。
 - Brady, E. (2017). *Type-Driven Development with Idris*. Manning Publications. 依存型言語Idrisの著者による、型を仕様として実装をガイドする開発フローの解説書。
+- Saffrich, H., Nishida, Y., and Thiemann, P. (2024). *Law and Order for Typestate with Borrowing*. *Proceedings of the ACM on Programming Languages*, 8(OOPSLA2). https://doi.org/10.1145/3689763 許されない操作のコンパイル時排除は、別名を線形に扱うか、借用で追跡できる場合の話である。
+- Domínguez, F., and Spiwack, A. (2025). *Refinement-Types Driven Development: A study*. arXiv:2509.15005. 細分型は述語で不変条件を書き、抽象型は信頼境界を先に設計する。ページ上の会議表記は IFL 2025。DOI は付けない。
+- Jia, S., Liu, C., He, S., Deng, H., Bao, Y., and Rompf, T. (2026). *Typestate via Revocable Capabilities*. *Proceedings of the ACM on Programming Languages*, 10(PLDI). https://doi.org/10.1145/3808323 二者のセッション型を能力遷移へ載せた符号化であり、MPST でも、安全性が証明されたことでも、第2層のコア技術でもない。
 
 ### 6.3 レイヤー3：マクロ構造層（AAT）
 
@@ -144,6 +147,8 @@ Curry-Howard-Lambek対応は、「型」と「論理命題」、「プログラ�
 
 - Claessen, K., & Hughes, J. (2000). *QuickCheck: a lightweight tool for random testing of Haskell programs*. ICFP. Property-Based Testingの原点論文。結合律や可換性などの代数法則をランダム入力で機械的に自動検証する手法を確立した。
 - Moggi, E. (1991). *Notions of computation and monads*. Information and Computation. 計算の副作用（IO、時間、状態変化など）を代数的なモナドとして型システムに取り込む基礎を作った論文。
+- Ng, E., Elazar Mittelman, S., Cohen, J. M., Hough, K., Hicks, M., and Goldstein, H. *Underpinning Property-Based Testing*. arXiv:2611.21058. プレプリント。ジェネレータが踏めない値はサンプル回数を増やしても踏めず、有限回のテストは被検査の性質を全称で証明したことにはならない。ページ上の会議表記は PLDI 2027 であり、会議論文の年にはしない。
+- Dougherty, Q., von Hippel, M., Henniger, S., Shackleton, H., and Dodds, M. *FVSpec: Real-World Property-Based Tests as Lean Challenges*. arXiv:2606.01008. プレプリント。所要時間の表明は、副作用を公理化した Lean の定理にはならない。
 
 ## 7. 結論
 
@@ -164,3 +169,8 @@ Curry-Howard-Lambek対応は、「型」と「論理命題」、「プログラ�
 11. Maguire, S. (2021). *Algebra-Driven Design*. Leanpub.
 12. Claessen, K., & Hughes, J. (2000). QuickCheck: A lightweight tool for random testing of Haskell programs. *Proceedings of ICFP 2000*.
 13. Moggi, E. (1991). Notions of computation and monads. *Information and Computation*, 93(1), 55–92.
+14. Saffrich, H., Nishida, Y., and Thiemann, P. (2024). Law and Order for Typestate with Borrowing. *Proceedings of the ACM on Programming Languages*, 8(OOPSLA2). https://doi.org/10.1145/3689763
+15. Domínguez, F., and Spiwack, A. (2025). Refinement-Types Driven Development: A study. arXiv:2509.15005. ページ上の会議表記は IFL 2025。DOI は書かない。
+16. Jia, S., Liu, C., He, S., Deng, H., Bao, Y., and Rompf, T. (2026). Typestate via Revocable Capabilities. *Proceedings of the ACM on Programming Languages*, 10(PLDI). https://doi.org/10.1145/3808323
+17. Ng, E., Elazar Mittelman, S., Cohen, J. M., Hough, K., Hicks, M., and Goldstein, H. Underpinning Property-Based Testing. arXiv:2611.21058. プレプリント。ページ上の会議表記は PLDI 2027。
+18. Dougherty, Q., von Hippel, M., Henniger, S., Shackleton, H., and Dodds, M. FVSpec: Real-World Property-Based Tests as Lean Challenges. arXiv:2606.01008. プレプリント。
