@@ -67,11 +67,11 @@ Curry-Howard-Lambek対応は、「型」と「論理命題」、「プログラ�
 
 実務接続の語彙として、同プロジェクトは **ArchSig**（供給された ArchMap・LawPolicy 等から境界付きの構造診断・測定パケットを生成する）と **FieldSig**（ArchSig の handoff とワークフロー証拠を SFT 寄りの進化測定へ写す）を提供する。本稿および同梱デモはこれらのツールを**実行しない**。語彙対応・主張等級・非主張および教育的ピンの正本は [aat-bridge.md](aat-bridge.md) と [AAT_PIN.md](../examples/order-pipeline/aat/AAT_PIN.md) を参照する。ツール出力を Lean 上の形式定理と同一視しない。
 
-隣接のプログラム検証として、F*・Verus・Kani 等はプログラムの正当性証明を扱うが、本稿の第3層（AAT によるアーキテクチャ構造診断）と**同一視しない**。AAT／SAGA の主張等級は引き続き [aat-bridge.md](aat-bridge.md) を正本とし、サーベイ側の形式検証整理は [lbs-defense-in-depth-survey.md](lbs-defense-in-depth-survey.md) §7 を参照する。
+隣接のプログラム検証として、F*・Verus・Kani 等はプログラムの正当性証明を扱うが、本稿の第3層（AAT によるアーキテクチャ構造診断）と**同一視しない**。Rattle との対応は [rattle-correspondence.md](rattle-correspondence.md) に分離し、本稿の第3層とは同一視しない。AAT／SAGA の主張等級は引き続き [aat-bridge.md](aat-bridge.md) を正本とし、サーベイ側の形式検証整理は [lbs-defense-in-depth-survey.md](lbs-defense-in-depth-survey.md) §7 を参照する。
 
 ### 3.4 レイヤー4：動的・意味検証層
 
-第4層は、型システムが物理的に到達できない領域——実行時の振る舞い、時間的性質、ネットワークを跨ぐ通信——を動的テストによって補強する。所要時間の表明は、副作用を公理化した Lean の定理にはならない（Dougherty et al., arXiv:2606.01008）。Property-Based Testingは代数法則をランダム入力によって機械的に検証し、契約テスト（Pact / OpenAPI）はサービス境界を跨いだスキーマの同型性を維持する。冪等性を保証するBrandや時間型は、副作用の整合性を実証する。閉じた純関数の全称性質を証明義務として検査する隣接の読み（Bend 2 の Law 等）は [bend-law-grade.md](bend-law-grade.md) に分離する。本デモの第4層は有限サンプルの PBT のままであり、層は増えない。ジェネレータが踏めない値はサンプル回数を増やしても踏めず、分布についての証明は、有限回のテストが被検査の性質を全称で証明したことにはならない（Ng et al., arXiv:2611.21058）。
+第4層は、型システムが物理的に到達できない領域——実行時の振る舞い、時間的性質、ネットワークを跨ぐ通信——を動的テストによって補強する。所要時間の表明は、副作用を公理化した Lean の定理にはならない（Dougherty et al., arXiv:2606.01008）。Property-Based Testingは代数法則をランダム入力によって機械的に検証し、契約テスト（Pact / OpenAPI）はサービス境界を跨いだスキーマの同型性を維持する。冪等性を保証するBrandや時間型は、副作用の整合性を実証する。閉じた純関数の全称性質を証明義務として検査する隣接の読み（Bend 2 の Law 等）は [bend-law-grade.md](bend-law-grade.md) に分離する。実行ファイルのバイト列まで契約を運ぶ隣接の読み（Rattle）は [rattle-correspondence.md](rattle-correspondence.md) に分離する。本デモの第4層は有限サンプルの PBT のままであり、層は増えない。ジェネレータが踏めない値はサンプル回数を増やしても踏めず、分布についての証明は、有限回のテストが被検査の性質を全称で証明したことにはならない（Ng et al., arXiv:2611.21058）。
 
 ## 4. データ流と構造診断
 
