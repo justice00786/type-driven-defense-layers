@@ -1,6 +1,6 @@
 # Rattle との主張対応
 
-本稿は、Anthropic の Rattle（[anthropics/rattle](https://github.com/anthropics/rattle)）の主張と、正本4層の主張との接点および非同一視を、正本の外に記録する。正本は [type-driven-defense-layers.md](type-driven-defense-layers.md)。第4層の有限サンプルは [examples/fp-ts-and-pbt.md](../examples/fp-ts-and-pbt.md)。純な全称の証明義務は [bend-law-grade.md](bend-law-grade.md)。AAT の主張等級は [aat-bridge.md](aat-bridge.md)。
+本稿は、Anthropic の Rattle（[anthropics/rattle](https://github.com/anthropics/rattle)）の主張と、正本4層の主張との接点および非同一視を、正本の外に記録する。正本は [type-driven-defense-layers.md](type-driven-defense-layers.md)。第4層の有限サンプルは [examples/fp-ts-and-pbt.md](../examples/fp-ts-and-pbt.md)。純な全称の証明義務は [bend-law-grade.md](bend-law-grade.md)。AAT の主張等級は [aat-bridge.md](aat-bridge.md)。型防衛へ移す運用規律は [rattle-transfer.md](rattle-transfer.md)。
 
 対象は 2026-12-17 公開の研究プレビューである。保守はなく、貢献も受け付けておらず、セキュリティ監査もない。本稿は対応地図であり、Rattle の導入手順は含まない。Rattle のコンパイラ、AnTT、x86 モデルは実行しない。デモも移植しない。
 
