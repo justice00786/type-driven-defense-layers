@@ -110,15 +110,25 @@ iroha1203 による Algebraic Architecture Theory（AAT）および関連ツー�
 | FieldSig | ArchSig の handoff とワークフロー証拠から SFT 寄りの進化測定へ写す | **実行しない**。予測・Forecast も扱わない |
 | Lean `Formal/` | 構造的命題の形式証明 | **実行しない** |
 
-公開理論テキスト: https://iroha1203.dev/aat/  
-上流リポジトリ: https://github.com/iroha1203/AlgebraicArchitectureTheoryV2
+公開理論テキスト: https://iroha1203.dev/aat/（2026-12-19 確認時点で 7 部 24 章のモノグラフ）  
+上流リポジトリ: https://github.com/iroha1203/AlgebraicArchitectureTheoryV2  
+教育的ピンと上流進行の分離は [AAT_PIN.md](../examples/order-pipeline/aat/AAT_PIN.md) を正本とする。2026-12-19 確認時点で、上流 `main` は教育的ピンより 7580 commit 先にあり、ArchSig v0.6.0（2026-12-11）も出ている。ピンは動かさない。
 
 SAGA 比較定理プレプリント（局所–大域の能力証明; 本リポは再現しない）:
 
 - 版 DOI: https://doi.org/10.5281/zenodo.21605207
 - 概念 DOI（最新版へのポインタ）: https://doi.org/10.5281/zenodo.21603761
+- arXiv: https://arxiv.org/abs/2608.21458（2026-08-20、本文 Version 1.0.1）
 - Release tag: `saga-paper-v1.0.0`
 - 日本語解説（非一次）: https://zenn.dev/iroha1203/articles/084d26f42dde32
+
+後続プレプリント（本リポは再現しない。査読誌掲載ではない）:
+
+- Rising Sea: *Foundations of Algebraic Architecture Theory: A Rising Sea of Geometry, Transport, Comparison, and Reconstruction*  
+  arXiv https://arxiv.org/abs/2609.27638 、版 DOI https://doi.org/10.5281/zenodo.22913489 、概念 DOI https://doi.org/10.5281/zenodo.22913488
+- SHIGURE: *SHIGURE: Connecting Software Architecture Analysis and Evolution in One Geometry*  
+  arXiv https://arxiv.org/abs/2612.22869 、版 DOI https://doi.org/10.5281/zenodo.25205222 、概念 DOI https://doi.org/10.5281/zenodo.25205221  
+  SHIGURE は scheme / stack を導入した AAT の版である。
 
 ---
 
@@ -149,6 +159,8 @@ SAGA 比較定理プレプリント（局所–大域の能力証明; 本リポ�
 8. アンナプルナ定理群（上流カード G-101〜G-118、Lean 16本）の再現または完了追認
 9. 「観測から分類情報が失われる」ことの証明。示すのは、**選んだ観測面では一致し、対応面では分かれる1組**であること
 10. 正規化因子 E、ビュー間輸送、修理トーサー、垂直剛性の計算。これらは §8 の語彙であり、JSON や TypeScript の対象ではない
+11. Rising Sea の再構成定理、SHIGURE の scheme / stack、公開モノグラフの再現または追認
+12. 後続プレプリントを査読誌掲載とすること。局所–大域の能力証明の公開典拠は引き続き SAGA である
 
 ---
 
@@ -165,7 +177,9 @@ SAGA 比較定理プレプリント（局所–大域の能力証明; 本リポ�
 - [x] 「スキーマ準拠」「定理」「証明済み」などの強い語がデモ成果物に付いていない
 - [x] FieldSig / SFT 予測への踏み込みがない
 - [x] §3（モノイド・関手・モナド近似）が §2.2 の非同一視と整合し、類比表を再掲していない
-- [x] SAGA 版 DOI・査読誌未掲載・SAGA と展望（Architecture scheme / SFT）の区別が本文と一致している
+- [x] SAGA 版 DOI・査読誌未掲載が本文と一致している
+- [x] SAGA と後続プレプリント（Rising Sea / SHIGURE）の区別が本文と一致している。SHIGURE は scheme / stack を導入した版であり、査読誌でもデモ保証でもない
+- [x] 後続論文の版 DOI と概念 DOI が分かれている
 - [x] 本文が Gr4 / 因子 E の術語を限界表に載せておらず、アンナプルナ記事を非一次としている
 - [x] `toTicket` を因子 E と同一視していない
 
