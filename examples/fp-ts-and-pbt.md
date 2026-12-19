@@ -168,3 +168,4 @@ Claim boundary 末尾「Branding is not a uniqueness or idempotency proof」は�
 - 確率的実証の等級: [aat-bridge.md](../papers/aat-bridge.md) §1
 - 純な全称の証明等級（正本の主張ではない）: [bend-law-grade.md](../papers/bend-law-grade.md)
 - Rattle との主張対応（正本の主張ではない）: [rattle-correspondence.md](../papers/rattle-correspondence.md)
+- Rattle から型防衛へ移す運用規律（保証等級は移さない）: [rattle-transfer.md](../papers/rattle-transfer.md)

@@ -71,3 +71,4 @@ Bend の証明検査は、`@unsafe` や外部呼び出しに依存する定義�
 - サーベイ第4層の細分型・Ghost of Departed Proofs、および §7 の F*・Verus・Kani へ吸収しない。GoDP は実行時検査の証明手形であり、全称の証明義務とは等級が違う。サーベイの層定義は変えない。
 - 「バグをマージすることは数学的に不可能」は、書かれた要件・安全な断片・要件を削らない、の三点が揃った範囲の話である。このリポジトリの主張にしない。
 - Rattle も証明義務を扱うが、対象は閉じた純関数に限らない。本稿の Law とも正本第4層とも同一視しない（[rattle-correspondence.md](rattle-correspondence.md)）。
+- Rattle から型防衛へ移す運用規律は [rattle-transfer.md](rattle-transfer.md) に分ける。本稿の Law は閉じた純関数の証明義務であり、取り込みノートの運用規律とは役割が違う。
