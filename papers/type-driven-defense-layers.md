@@ -57,9 +57,9 @@ Curry-Howard-Lambek対応は、「型」と「論理命題」、「プログラ�
 
 ### 3.2 レイヤー2：型表現力拡張層（Domain & State Encoding）
 
-第2層は、ドメインの不変量そのものを型に刻み込む設計技法群である。「Parse, don't validate」は、真偽値を返す検証ではなく、より狭い型への変換（パース）を通じて「有効なデータである」という証明手形を発行する考え方である。Typestateパターンはオブジェクトの状態遷移を型システムに反映し、許されない操作をコンパイル時に排除する。Refinement Types・Branded Typesは値の制約や意味的な領域をさらに精緻化する。
+第2層は、ドメインの不変量そのものを型に刻み込む設計技法群である。「Parse, don't validate」は、真偽値を返す検証ではなく、より狭い型への変換（パース）を通じて「有効なデータである」という証明手形を発行する考え方である。Typestateパターンはオブジェクトの状態遷移を型システムに反映し、許されない操作をコンパイル時に排除する。許されない操作のコンパイル時排除は、別名を線形に扱うか、借用で追跡できる場合の話である（Saffrich, Nishida, and Thiemann, 2024）。Refinement Types・Branded Typesは値の制約や意味的な領域をさらに精緻化する。細分型は述語で不変条件を書き、抽象型は信頼境界を先に設計する（Domínguez and Spiwack, 2025）。
 
-隣接分野からの薄い補強として、入力を形式言語として厳密に認識する LangSec、通信プロトコルの順序を振る舞い型で縛るセッション型・マルチパーティ・セッション型（MPST）、実行時検証の証拠を型で持ち回る Ghost of Departed Proofs（GoDP）がある。LangSec は「Parse, don't validate」と親和し、セッション型・MPST は Typestate の通信側拡張、GoDP は Brand／証明手形の近縁であるが Brand と同一視しない。詳細と文献は [lbs-defense-in-depth-survey.md](lbs-defense-in-depth-survey.md) §3–5 を参照する（本稿 §2 地図・§3 表のコア技術は変えない）。
+隣接分野からの薄い補強として、入力を形式言語として厳密に認識する LangSec、通信プロトコルの順序を振る舞い型で縛るセッション型・マルチパーティ・セッション型（MPST）、実行時検証の証拠を型で持ち回る Ghost of Departed Proofs（GoDP）がある。LangSec は「Parse, don't validate」と親和し、セッション型・MPST は Typestate の通信側拡張、GoDP は Brand／証明手形の近縁であるが Brand と同一視しない。Jia ら (2026) が示すのは、二者のセッション型を能力遷移へ載せた符号化であり、MPST でも、安全性が証明されたことでも、第2層のコア技術でもない。詳細と文献は [lbs-defense-in-depth-survey.md](lbs-defense-in-depth-survey.md) §3–5 を参照する（本稿 §2 地図・§3 表のコア技術は変えない）。
 
 ### 3.3 レイヤー3：マクロ構造層（AAT）
 
@@ -71,7 +71,7 @@ Curry-Howard-Lambek対応は、「型」と「論理命題」、「プログラ�
 
 ### 3.4 レイヤー4：動的・意味検証層
 
-第4層は、型システムが物理的に到達できない領域——実行時の振る舞い、時間的性質、ネットワークを跨ぐ通信——を動的テストによって補強する。Property-Based Testingは代数法則をランダム入力によって機械的に検証し、契約テスト（Pact / OpenAPI）はサービス境界を跨いだスキーマの同型性を維持する。冪等性を保証するBrandや時間型は、副作用の整合性を実証する。閉じた純関数の全称性質を証明義務として検査する隣接の読み（Bend 2 の Law 等）は [bend-law-grade.md](bend-law-grade.md) に分離する。本デモの第4層は有限サンプルの PBT のままであり、層は増えない。
+第4層は、型システムが物理的に到達できない領域——実行時の振る舞い、時間的性質、ネットワークを跨ぐ通信——を動的テストによって補強する。所要時間の表明は、副作用を公理化した Lean の定理にはならない（Dougherty et al., arXiv:2606.01008）。Property-Based Testingは代数法則をランダム入力によって機械的に検証し、契約テスト（Pact / OpenAPI）はサービス境界を跨いだスキーマの同型性を維持する。冪等性を保証するBrandや時間型は、副作用の整合性を実証する。閉じた純関数の全称性質を証明義務として検査する隣接の読み（Bend 2 の Law 等）は [bend-law-grade.md](bend-law-grade.md) に分離する。本デモの第4層は有限サンプルの PBT のままであり、層は増えない。ジェネレータが踏めない値はサンプル回数を増やしても踏めず、分布についての証明は、有限回のテストが被検査の性質を全称で証明したことにはならない（Ng et al., arXiv:2611.21058）。
 
 ## 4. データ流と構造診断
 
@@ -129,6 +129,9 @@ Curry-Howard-Lambek対応は、「型」と「論理命題」、「プログラ�
 - King, A. (2019). *Parse, don't validate*. 「検証してbooleanを返す」のではなく「パースしてより狭い型へ昇華させる」という設計原則を提唱した論考。
 - Strom, R. E., & Yemini, S. (1986). *Typestate: A programming language mechanism for enhancing software reliability*. オブジェクトの状態に応じた操作可能性を型システムにエンコードするTypestate概念の原典。
 - Brady, E. (2017). *Type-Driven Development with Idris*. Manning Publications. 依存型言語Idrisの著者による、型を仕様として実装をガイドする開発フローの解説書。
+- Saffrich, H., Nishida, Y., and Thiemann, P. (2024). *Law and Order for Typestate with Borrowing*. *Proceedings of the ACM on Programming Languages*, 8(OOPSLA2). https://doi.org/10.1145/3689763 許されない操作のコンパイル時排除は、別名を線形に扱うか、借用で追跡できる場合の話である。
+- Domínguez, F., and Spiwack, A. (2025). *Refinement-Types Driven Development: A study*. arXiv:2509.15005. 細分型は述語で不変条件を書き、抽象型は信頼境界を先に設計する。ページ上の会議表記は IFL 2025。DOI は付けない。
+- Jia, S., Liu, C., He, S., Deng, H., Bao, Y., and Rompf, T. (2026). *Typestate via Revocable Capabilities*. *Proceedings of the ACM on Programming Languages*, 10(PLDI). https://doi.org/10.1145/3808323 二者のセッション型を能力遷移へ載せた符号化であり、MPST でも、安全性が証明されたことでも、第2層のコア技術でもない。
 
 ### 6.3 レイヤー3：マクロ構造層（AAT）
 
@@ -144,6 +147,8 @@ Curry-Howard-Lambek対応は、「型」と「論理命題」、「プログラ�
 
 - Claessen, K., & Hughes, J. (2000). *QuickCheck: a lightweight tool for random testing of Haskell programs*. ICFP. Property-Based Testingの原点論文。結合律や可換性などの代数法則をランダム入力で機械的に自動検証する手法を確立した。
 - Moggi, E. (1991). *Notions of computation and monads*. Information and Computation. 計算の副作用（IO、時間、状態変化など）を代数的なモナドとして型システムに取り込む基礎を作った論文。
+- Ng, E., Elazar Mittelman, S., Cohen, J. M., Hough, K., Hicks, M., and Goldstein, H. *Underpinning Property-Based Testing*. arXiv:2611.21058. プレプリント。ジェネレータが踏めない値はサンプル回数を増やしても踏めず、有限回のテストは被検査の性質を全称で証明したことにはならない。ページ上の会議表記は PLDI 2027 であり、会議論文の年にはしない。
+- Dougherty, Q., von Hippel, M., Henniger, S., Shackleton, H., and Dodds, M. *FVSpec: Real-World Property-Based Tests as Lean Challenges*. arXiv:2606.01008. プレプリント。所要時間の表明は、副作用を公理化した Lean の定理にはならない。
 
 ## 7. 結論
 
@@ -164,3 +169,8 @@ Curry-Howard-Lambek対応は、「型」と「論理命題」、「プログラ�
 11. Maguire, S. (2021). *Algebra-Driven Design*. Leanpub.
 12. Claessen, K., & Hughes, J. (2000). QuickCheck: A lightweight tool for random testing of Haskell programs. *Proceedings of ICFP 2000*.
 13. Moggi, E. (1991). Notions of computation and monads. *Information and Computation*, 93(1), 55–92.
+14. Saffrich, H., Nishida, Y., and Thiemann, P. (2024). Law and Order for Typestate with Borrowing. *Proceedings of the ACM on Programming Languages*, 8(OOPSLA2). https://doi.org/10.1145/3689763
+15. Domínguez, F., and Spiwack, A. (2025). Refinement-Types Driven Development: A study. arXiv:2509.15005. ページ上の会議表記は IFL 2025。DOI は書かない。
+16. Jia, S., Liu, C., He, S., Deng, H., Bao, Y., and Rompf, T. (2026). Typestate via Revocable Capabilities. *Proceedings of the ACM on Programming Languages*, 10(PLDI). https://doi.org/10.1145/3808323
+17. Ng, E., Elazar Mittelman, S., Cohen, J. M., Hough, K., Hicks, M., and Goldstein, H. Underpinning Property-Based Testing. arXiv:2611.21058. プレプリント。ページ上の会議表記は PLDI 2027。
+18. Dougherty, Q., von Hippel, M., Henniger, S., Shackleton, H., and Dodds, M. FVSpec: Real-World Property-Based Tests as Lean Challenges. arXiv:2606.01008. プレプリント。

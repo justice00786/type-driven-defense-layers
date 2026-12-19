@@ -2,7 +2,7 @@
 
 本稿は、閉じた純関数の全称性質を証明義務として検査する読みを、正本の4層の外に記録する。正本は [type-driven-defense-layers.md](type-driven-defense-layers.md)。第4層の有限サンプルは [examples/fp-ts-and-pbt.md](../examples/fp-ts-and-pbt.md)。AAT の法則代数は [aat-bridge.md](aat-bridge.md)。
 
-Bend 2（[bend-lang.com](https://www.bend-lang.com/)、[types as specifications](https://bend2.dev/learn/types-as-specifications/)）の Law を対象にする。2024年の並列言語 Bend（Higher Order Company）ではない。紹介記事は [shi3z「AI時代のプログラミング言語Bend」](https://note.com/shi3zblog/n/n2f7f790b3f6d)。本稿は書き方の手順を含まない。
+Bend 2（[bend-lang.com](https://www.bend-lang.com/)、[types as specifications](https://bend2.dev/learn/types-as-specifications/)）の Law を対象にする。2024年の並列言語 Bend（Higher Order Company）ではない。現行の Bend は CPU と GPU の並列実行も持つ。この区別は、bend2.dev が Higher Order Company 非所属の非公式ノートである別プロジェクトであることに限る。紹介記事は [shi3z「AI時代のプログラミング言語Bend」](https://note.com/shi3zblog/n/n2f7f790b3f6d)。本稿は書き方の手順を含まない。
 
 保証の等級は本稿 §1、語の非同一視は本稿 §6 を変えない。
 
@@ -25,7 +25,7 @@ Bendのlawは、証明項がその型をinhabitすることを要求する。正
 | 観点 | Bend の law | 型防衛（正本4層） |
 | --- | --- | --- |
 | 保証の等級 | 閉じた純関数の全称について、証明項が型を inhabit することを検査が要求する | 正本デモが主張するのは、有限サンプルの PBT までである。全称の証明義務は層の外に置く（本稿 §1） |
-| 型の使い方 | 案内では、要件を `LAWS.bend`、証明を `PROOF.bend` に分ける。実装とは別の証明義務である。ファイル名は言語の予約ではない | 第2層は、不変量をデータ型に刻む（parse、Typestate、Brand）。証明ファイルは置かない |
+| 型の使い方 | 案内では、要件を `LAWS.bend`、証明を `PROOF.bend` に分ける。実装とは別の証明義務である。ファイル名は言語の予約ではない。ただし LAWS.bend の隣の PROOF.bend がそれを import しないと、bend は拒む。 | 第2層は、不変量をデータ型に刻む（parse、Typestate、Brand）。証明ファイルは置かない |
 | 検査が拒むもの | `@unsafe` や外部呼び出しに依存する定義は、証明検査が失敗させる | TypeScript の `as` は、第1層と第2層を無力化できる。デモは [escapes.ts](../examples/order-pipeline/src/escapes.ts) でそれを示す。検査は脱出を禁止しない（本稿 §4） |
 | law の対象 | プログラムの性質（冪等、遷移先）の証明義務である | 第3層の法則代数は、アーキテクチャの構造診断である。語は同じでも対象は別である（本稿 §6） |
 | 届く範囲 | 一つの閉じた純な状態遷移である | 分岐の網羅（第1層）、ドメイン境界（第2層）、モジュール結合の診断（第3層）、実行時・時間・通信（第4層）である |
@@ -41,7 +41,7 @@ Bendのlawは、証明項がその型をinhabitすることを要求する。正
 | 有限サンプル | 生成した入力の範囲で性質を試す | 第4層の PBT。正本デモが主張するのはここまで |
 | 証明義務 | 純な全称について、証明項がその型を inhabit することを検査が要求する | **扱わない**。隣接の読みとしてここに分離する |
 
-正本 §3 の表の第4層限界「有限サンプルによる確率的な信頼性向上であり、証明ではない」は維持する。本デモを証明済みに格上げしない。層番号は増えない。
+正本 §3 の表の第4層限界「有限サンプルによる確率的な信頼性向上であり、証明ではない」は維持する。本デモを証明済みに格上げしない。層番号は増えない。ジェネレータが踏めない値はサンプル回数を増やしても踏めず、分布についての証明は、有限回のテストが被検査の性質を全称で証明したことにはならない（Ng et al., arXiv:2611.21058）。
 
 ## 2. このリポジトリで一文になる性質
 
@@ -63,7 +63,7 @@ Bend の証明検査は、`@unsafe` や外部呼び出しに依存する定義�
 
 ## 5. 純な要件が語らないもの
 
-純な状態遷移の要件は、リモートの停止、データベース書き込み、所要時間を語らない。そこは別モデルか実行時の検査である。第4層と [effects-at-boundary](../examples/effects-at-boundary/) は残る。
+純な状態遷移の要件は、リモートの停止、データベース書き込み、所要時間を語らない。所要時間の表明は、副作用を公理化した Lean の定理にはならない（Dougherty et al., arXiv:2606.01008）。そこは別モデルか実行時の検査である。第4層と [effects-at-boundary](../examples/effects-at-boundary/) は残る。
 
 ## 6. 非同一視
 
