@@ -7,7 +7,8 @@ iroha1203 による Algebraic Architecture Theory（AAT）および関連ツー�
 
 デモ実装: [examples/order-pipeline](../examples/order-pipeline/)  
 カタログ（観測面と対応面）: [examples/observation-blind-change](../examples/observation-blind-change/)  
-ピンの正本: [examples/order-pipeline/aat/AAT_PIN.md](../examples/order-pipeline/aat/AAT_PIN.md)（教育的ピン `d481b4e9f76b107b54e6d58fc7551416821bd701`。既存 `archmap.*` / `law_policy.json` は SAGA 当時の `89396ac…` を保持）
+ピンの正本: [examples/order-pipeline/aat/AAT_PIN.md](../examples/order-pipeline/aat/AAT_PIN.md)（教育的ピン `d481b4e9f76b107b54e6d58fc7551416821bd701`。既存 `archmap.*` / `law_policy.json` は SAGA 当時の `89396ac…` を保持）  
+後続プレプリントへの隣接地図: [aat-later-correspondence.md](aat-later-correspondence.md)。移す読み: [aat-later-transfer.md](aat-later-transfer.md)。本稿 §1 等級、§6 非主張、§8 の分析的読みは置換しない。
 
 ---
 

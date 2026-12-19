@@ -38,6 +38,7 @@ Each side is locally correct under **its own** policy. The chosen
 - This is **one** observation map. It does not prove that every test,
   metric, or AAT measurement loses the distinction.
 - This is not a Lean theorem, not ArchSig, and not information-theoretic loss.
+- Adjacent analytic readings of later AAT preprints (not demo guarantees): [`papers/aat-later-correspondence.md`](../../papers/aat-later-correspondence.md), [`papers/aat-later-transfer.md`](../../papers/aat-later-transfer.md).
 
 ## Layout
 

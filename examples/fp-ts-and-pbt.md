@@ -169,3 +169,5 @@ Claim boundary 末尾「Branding is not a uniqueness or idempotency proof」は�
 - 純な全称の証明等級（正本の主張ではない）: [bend-law-grade.md](../papers/bend-law-grade.md)
 - Rattle との主張対応（正本の主張ではない）: [rattle-correspondence.md](../papers/rattle-correspondence.md)
 - Rattle から型防衛へ移す運用規律（保証等級は移さない）: [rattle-transfer.md](../papers/rattle-transfer.md)
+- Rising Sea / SHIGURE との主張対応（正本の主張ではない）: [aat-later-correspondence.md](../papers/aat-later-correspondence.md)
+- 後続 AAT 論文から型防衛へ移す分析的読み（保証等級は移さない）: [aat-later-transfer.md](../papers/aat-later-transfer.md)
